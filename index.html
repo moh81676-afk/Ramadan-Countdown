@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#06122e"><title>Sahab | Ramadan Countdown 1448</title><style>html,body{margin:0;min-height:100%;background:#06122e;color:#fff;font-family:system-ui,sans-serif}.loading{min-height:100vh;display:grid;place-items:center;text-align:center;color:#e8d6a4}.loading span{display:block;margin-top:12px;font-size:14px;opacity:.8}.dot{width:9px;height:9px;border-radius:50%;background:#e8d6a4;display:inline-block;margin:0 4px;animation:p 1s ease-in-out infinite alternate}@keyframes p{to{opacity:.25;transform:translateY(-5px)}}</style></head><body><div class="loading"><div><i class="dot"></i><i class="dot" style="animation-delay:.2s"></i><i class="dot" style="animation-delay:.4s"></i><span>Preparing the Sahab night sky…</span></div></div><script>
+(async()=>{
+ const root='./';
+ const [page,sky,clouds,badge]=await Promise.all([
+  fetch(root+'source.html').then(r=>{if(!r.ok)throw Error('Page load failed');return r.text()}),
+  fetch(root+'assets/sky.b64').then(r=>{if(!r.ok)throw Error('Sky asset failed');return r.text()}),
+  fetch(root+'assets/clouds.b64').then(r=>{if(!r.ok)throw Error('Cloud asset failed');return r.text()}),
+  fetch(root+'assets/badge.b64').then(r=>{if(!r.ok)throw Error('Logo asset failed');return r.text()})
+ ]);
+ const html=page.replace('__SAHAB_SKY__',sky.trim()).replaceAll('__SAHAB_CLOUDS__',clouds.trim()).replace('__SAHAB_BADGE__',badge.trim());
+ document.open();document.write(html);document.close();
+})().catch(err=>{document.body.innerHTML='<main style="padding:32px;color:#fff;font:16px system-ui;text-align:center"><h2>Unable to load Sahab Ramadan Countdown</h2><p>'+String(err.message)+'</p></main>'});
+</script></body></html>
