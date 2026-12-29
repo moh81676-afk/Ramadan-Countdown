@@ -1,14 +1,157 @@
-<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#06122e"><title>Sahab | Ramadan Countdown 1448</title><style>html,body{margin:0;min-height:100%;background:#06122e;color:#fff;font-family:system-ui,sans-serif}.loading{min-height:100vh;display:grid;place-items:center;text-align:center;color:#e8d6a4}.loading span{display:block;margin-top:12px;font-size:14px;opacity:.8}.dot{width:9px;height:9px;border-radius:50%;background:#e8d6a4;display:inline-block;margin:0 4px;animation:p 1s ease-in-out infinite alternate}@keyframes p{to{opacity:.25;transform:translateY(-5px)}}</style></head><body><div class="loading"><div><i class="dot"></i><i class="dot" style="animation-delay:.2s"></i><i class="dot" style="animation-delay:.4s"></i><span>Preparing the Sahab night sky…</span></div></div><script>
-(async()=>{
- const root='./';
- const [page,sky,clouds,badge]=await Promise.all([
-  fetch(root+'source.html').then(r=>{if(!r.ok)throw Error('Page load failed');return r.text()}),
-  fetch(root+'assets/sky.b64').then(r=>{if(!r.ok)throw Error('Sky asset failed');return r.text()}),
-  fetch(root+'assets/clouds.b64').then(r=>{if(!r.ok)throw Error('Cloud asset failed');return r.text()}),
-  fetch(root+'assets/badge.b64').then(r=>{if(!r.ok)throw Error('Logo asset failed');return r.text()})
- ]);
- const html=page.replace('__SAHAB_SKY__',sky.trim()).replaceAll('__SAHAB_CLOUDS__',clouds.trim()).replace('__SAHAB_BADGE__',badge.trim());
- document.open();document.write(html);document.close();
-})().catch(err=>{document.body.innerHTML='<main style="padding:32px;color:#fff;font:16px system-ui;text-align:center"><h2>Unable to load Sahab Ramadan Countdown</h2><p>'+String(err.message)+'</p></main>'});
+<!doctype html><html lang="ar" dir="rtl"><head><meta name="theme-color" content="#06122e"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>سحاب | العد التنازلي لرمضان 1448</title>
+<meta name="claude:search" content="صفحة عد تنازلي لشهر رمضان 1448 بتصميم ثنائي الأبعاد: سماء ليلية زرقاء وسحب متحركة وهلال. Ramadan countdown.">
+<meta name="description" content="سحاب ينتظر رمضان: عد تنازلي لشهر رمضان 1448 هـ بتوقيت القاهرة.">
+<meta property="og:title" content="سَحابُ يَنتَظِرُ رَمَضان"><meta property="og:description" content="اقترب شهر الرحمة"><meta property="og:type" content="website">
+<style>/* ألوان دليل هوية سحاب. خطوط ثمانية: ضع الملفات في fonts/ */
+:root{--deep:#082C28;--green:#103C35;--gold:#C9A45C;--gold-light:#E5CC91;--ivory:#F8F6F0;--gray:#8B918B;--sky-top:var(--deep);--sky-bottom:var(--green);--cloud:var(--ivory);--moon:var(--gold);--ink:var(--ivory);--card:#103c35b3;--line:#c9a45c59}
+@font-face{font-family:TSerif;src:url(fonts/thmanyah-serif-display.woff2) format("woff2");font-display:swap}
+@font-face{font-family:TSans;src:url(fonts/thmanyah-sans.woff2) format("woff2");font-display:swap}
+*{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}
+body{font-family:TSans,"Noto Naskh Arabic",Tahoma,sans-serif;color:var(--ivory);background:#06122e;line-height:1.7;text-align:center;overflow-x:hidden}
+.sky{position:fixed;inset:0;z-index:-1;overflow:hidden}
+.bg,canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.front{position:absolute;bottom:-2%;left:-20%;width:140%;height:42%;object-fit:cover;object-position:top}
+.front.back{bottom:8%;opacity:.45;transform:scaleX(-1)}
+.night{position:fixed;inset:0;background:#030a1c;opacity:0;pointer-events:none;z-index:5}
+.hero{min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:20px 12px;text-shadow:0 2px 14px #020817}
+header{display:flex;flex-direction:column;align-items:center}
+header img{height:48px}
+header strong,h1{font-family:TSerif,"Noto Naskh Arabic",serif;font-weight:700}
+header strong{font-size:1.8rem}
+header span,.unit span,#welcome{color:var(--gold-light)}
+h1{font-size:clamp(1.8rem,6vw,3.2rem);line-height:1.6}
+.moonbox{width:130px;height:140px;display:grid;place-items:center}
+.moon{width:124px}
+#count{display:flex;gap:clamp(6px,2vw,16px)}
+.unit b{display:block;width:clamp(72px,19vw,140px);padding:22px 0 10px;background:#0a1c45c7;border:1px solid #c9a45c80;border-radius:999px 999px 14px 14px;font-size:clamp(2rem,8vw,4rem);font-weight:500;font-variant-numeric:tabular-nums;overflow:hidden}
+.unit b i{display:inline-block;font-style:normal}
+small{color:#c3cbe0}
+#skip{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:6;font:inherit;color:var(--ivory);background:#0a1c45cc;border:1px solid #c9a45c80;border-radius:99px;padding:6px 16px;cursor:pointer}
+:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}</style></head><body>
+<div class="sky" aria-hidden="true"><img class="bg" src="assets/sky.svg" alt=""><canvas></canvas><img class="front back" src="assets/clouds.svg" alt=""><img class="front" src="assets/clouds.svg" alt=""></div>
+<div class="night" aria-hidden="true"></div>
+<main><div class="hero">
+<header><img id="logo" alt="شعار سحاب" hidden><strong>سَحَاب</strong><span>رمضان 1448 هـ | 2027 م</span></header>
+<div class="moonbox" aria-hidden="true"><img class="moon" src="assets/moon.svg" alt=""></div>
+<h1 id="title">سَحابُ يَنتَظِرُ رَمَضان</h1>
+<p id="lead">اقترب شهر الرحمة…</p>
+<p id="welcome" lang="en" dir="ltr" hidden>May this Ramadan bring peace, mercy, and blessings.</p>
+<div id="count" role="timer"></div>
+<p id="dua">اللهم بلغنا رمضان وأعنا فيه على الصيام والقيام.</p>
+<small id="note">الموعد متوقع فلكيًا، وليس إعلانًا شرعيًا.</small>
+</div></main><button id="skip" hidden>تخطي المقدمة</button>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script><script>// كل الإعدادات هنا. عدّل التاريخ بعد إعلان دار الإفتاء.
+window.RAMADAN = {
+  date: { year: 2027, month: 2, day: 8, hour: 0, minute: 0 }, // بتوقيت القاهرة (موعد متوقع)
+  timeZone: "Africa/Cairo",
+  homeUrl: "/",
+  quranUrl: "", // رابط المشغّل أو قسم الاستماع الحالي في سحاب. الزرار مخفي طول ما هو فاضي
+  logoUrl: ""   // مسار شعار سحاب الأصلي
+};
+</script><script>const C = window.RAMADAN, $ = id => document.getElementById(id);
+const ar = (n, len = 2) => String(n).padStart(len, "0");
+
+// CountdownTimer: يحول توقيت القاهرة إلى لحظة UTC
+function zonedTime({year, month, day, hour, minute}, timeZone) {
+  const guess = Date.UTC(year, month - 1, day, hour, minute);
+  const p = Object.fromEntries(new Intl.DateTimeFormat("en-US", {timeZone, hourCycle: "h23", year: "numeric", month: "numeric", day: "numeric", hour: "numeric", minute: "numeric"})
+    .formatToParts(guess).map(x => [x.type, +x.value]));
+  return guess - (Date.UTC(p.year, p.month - 1, p.day, p.hour, p.minute) - guess);
+}
+const target = zonedTime(C.date, C.timeZone);
+const cells = ["يومًا", "ساعة", "دقيقة", "ثانية"].map(label => {
+  const u = document.createElement("div"); u.className = "unit";
+  u.innerHTML = `<b dir="ltr"></b><span>${label}</span>`; $("count").append(u);
+  return u.firstChild;
+});
+let timer;
+function tick() {
+  const s = Math.max(0, Math.ceil((target - Date.now()) / 1000));
+  if (!s) return arrive();
+  [Math.floor(s / 86400), Math.floor(s / 3600) % 24, Math.floor(s / 60) % 60, s % 60].forEach((v, i) => {
+    const text = ar(v), el = cells[i];
+    while (el.children.length < text.length) el.append(document.createElement("i"));
+    while (el.children.length > text.length) el.firstChild.remove();
+    el.setAttribute("aria-label", text);
+    [...text].forEach((ch, j) => window.setDigit(el.children[j], ch));
+  });
+  timer = setTimeout(tick, 1000 - Date.now() % 1000);
+}
+let arrived = false;
+function arrive() {
+  if (arrived) return;
+  arrived = true; clearTimeout(timer); window.finale();
+}
+const still = () => matchMedia("(prefers-reduced-motion:reduce)").matches || /paused|calm/.test(document.body.className);
+addEventListener("visibilitychange", () => { if (!document.hidden && !arrived) { clearTimeout(timer); tick(); } });
+
+if (C.logoUrl) { $("logo").src = C.logoUrl; $("logo").hidden = false; }
+</script><script>// حركة 2D: سحب، هلال، نجوم، افتتاحية، ومشهد الوصول
+const G = window.gsap, q = s => document.querySelector(s);
+const canvas = q("canvas"), ctx = canvas.getContext("2d"), light = {stars: 1};
+const stars = Array.from({length: navigator.hardwareConcurrency <= 4 ? 25 : 55}, () => ({x: Math.random(), y: Math.random() * .6, r: .5 + Math.random() * 1.2, p: Math.random() * 6, v: .6 + Math.random()}));
+function draw(t) {
+  if (canvas.width !== innerWidth || canvas.height !== innerHeight) { canvas.width = innerWidth; canvas.height = innerHeight; }
+  ctx.clearRect(0, 0, canvas.width, canvas.height); ctx.fillStyle = "#fff6dd";
+  for (const s of stars) {
+    ctx.globalAlpha = Math.max(0, Math.min(1, (.45 + .45 * Math.sin(t / 900 * s.v + s.p)) * light.stars));
+    ctx.beginPath(); ctx.arc(s.x * canvas.width, s.y * canvas.height, s.r, 0, 7); ctx.fill();
+  }
+}
+(function loop(t) { draw(still() ? 0 : t || 0); requestAnimationFrame(loop); })();
+
+window.setDigit = (el, ch) => {
+  if (el.dataset.v === ch) return;
+  const first = !el.dataset.v; el.dataset.v = ch;
+  if (first || !G || still() || document.hidden) { el.textContent = ch; return; }
+  G.timeline().to(el, {yPercent: -60, opacity: 0, duration: .18, ease: "power2.in"})
+    .call(() => el.textContent = el.dataset.v)
+    .fromTo(el, {yPercent: 60}, {yPercent: 0, opacity: 1, duration: .4, ease: "power3.out", immediateRender: false});
+};
+
+let intro;
+function start() {
+  tick();
+  if (!G || still()) return;
+  G.to(".front:not(.back)", {xPercent: 9, duration: 32, ease: "sine.inOut", repeat: -1, yoyo: true});
+  G.to(".back", {xPercent: -8, duration: 46, ease: "sine.inOut", repeat: -1, yoyo: true});
+  G.to(".front", {y: -10, duration: 11, ease: "sine.inOut", repeat: -1, yoyo: true, stagger: 3});
+  G.fromTo(".bg", {scale: 1.02}, {scale: 1.09, duration: 40, ease: "sine.inOut", repeat: -1, yoyo: true});
+  G.fromTo(".moon", {rotation: -3, y: 4}, {rotation: 3, y: -6, duration: 8, ease: "sine.inOut", repeat: -1, yoyo: true});
+  intro = G.timeline({defaults: {ease: "power3.out", duration: 1.2}})
+    .fromTo(".night", {opacity: 1}, {opacity: 0, duration: 1.8, ease: "sine.inOut"})
+    .from(".front", {yPercent: 25, duration: 2.4, stagger: .2}, 0)
+    .from(light, {stars: 0, duration: 1.6}, .6)
+    .from(".moonbox", {opacity: 0, y: 40, duration: 2}, 1)
+    .from("header", {opacity: 0, y: 10}, 1.8)
+    .from("#title", {opacity: 0, y: 16}, 2.2)
+    .from("#lead", {opacity: 0, y: 10}, 2.5)
+    .from(".unit", {opacity: 0, y: 24, stagger: .12}, 2.8)
+    .from("#dua,#note", {opacity: 0, stagger: .2}, 3.3);
+  const skip = $("skip"), end = () => intro.progress(1);
+  skip.hidden = false;
+  intro.eventCallback("onComplete", () => skip.hidden = true);
+  ["pointerdown", "keydown", "wheel"].forEach(e => addEventListener(e, end, {once: true, passive: true}));
+}
+window.finale = () => {
+  const swap = () => {
+    $("title").textContent = "رمضان كريم 🌙"; $("lead").textContent = "أهلًا بشهر القرآن والرحمة.";
+    ["count", "dua", "note"].forEach(id => $(id).hidden = true); $("welcome").hidden = false;
+  };
+  intro?.progress(1);
+  if (!G || still()) return swap();
+  G.timeline({defaults: {duration: 2.4, ease: "sine.inOut"}})
+    .to("#count,#title,#lead,#dua,#note", {opacity: 0, duration: 1})
+    .call(swap)
+    .to(".moon", {scale: 1.08, filter: "brightness(1.2)"}, 1)
+    .to(".front", {yPercent: 30}, 1)
+    .to(light, {stars: 1.8}, 1)
+    .fromTo("#title,#lead,#welcome", {opacity: 0, y: 16}, {opacity: 1, y: 0, stagger: .4, duration: 1.4, immediateRender: true}, 1.8);
+};
+start();
+if (location.hash === "#finale") setTimeout(arrive, 800);
+addEventListener("hashchange", () => location.hash === "#finale" ? arrive() : location.reload());
 </script></body></html>
